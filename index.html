@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Integration Documentation Portal | HIS Integration Hub</title>
+  <meta name="description" content="Enterprise Documentation Portal for HIS ↔ LIS / Blood Bank / RIS-PACS Integration - Business Analyst & API Integration Engineer Portfolio">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="fas fa-hospital-symbol"></i>
+        <span>HIS Integration Hub</span>
+      </div>
+      <button class="btn-toggle-sidebar d-lg-none" id="btnCloseSidebar"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="nav-item active" data-section="dashboard"><a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li class="nav-item" data-section="projects"><a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a></li>
+        <li class="nav-item" data-section="apis"><a href="#apis"><i class="fas fa-code"></i> API Documentation</a></li>
+        <li class="nav-item" data-section="hl7"><a href="#hl7"><i class="fas fa-file-code"></i> HL7 Messages</a></li>
+        <li class="nav-item" data-section="mapping"><a href="#mapping"><i class="fas fa-exchange-alt"></i> Data Mapping</a></li>
+        <li class="nav-item" data-section="workflows"><a href="#workflows"><i class="fas fa-sitemap"></i> Workflows</a></li>
+        <li class="nav-item" data-section="sequence"><a href="#sequence"><i class="fas fa-stream"></i> Sequence Diagrams</a></li>
+        <li class="nav-item" data-section="postman"><a href="#postman"><i class="fas fa-paper-plane"></i> Request / Response</a></li>
+        <li class="nav-item" data-section="monitoring"><a href="#monitoring"><i class="fas fa-chart-line"></i> API Monitoring</a></li>
+        <li class="nav-item" data-section="errors"><a href="#errors"><i class="fas fa-exclamation-triangle"></i> Error Center</a></li>
+        <li class="nav-item" data-section="changelog"><a href="#changelog"><i class="fas fa-history"></i> Change Log</a></li>
+        <li class="nav-item" data-section="work"><a href="#work"><i class="fas fa-tasks"></i> Work Performed</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <small>Enterprise Integration Portal</small>
+      <small>BA / Integration Engineer</small>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-toggle-sidebar" id="btnOpenSidebar"><i class="fas fa-bars"></i></button>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0" id="breadcrumb">
+            <li class="breadcrumb-item"><a href="#dashboard">Home</a></li>
+            <li class="breadcrumb-item active">Dashboard</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="globalSearch" placeholder="Search API, HL7, Mapping...">
+        </div>
+        <button class="btn-icon" id="btnTheme" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+        <div class="user-badge">
+          <i class="fas fa-user-tie"></i>
+          <span>Integration Engineer</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content-area">
+      <!-- ==================== DASHBOARD ==================== -->
+      <section id="dashboard" class="section active">
+        <div class="section-header">
+          <h1><i class="fas fa-tachometer-alt"></i> Integration Dashboard</h1>
+          <p class="text-muted">Healthcare System Integration Status Overview — HIS ↔ LIS / Blood Bank / RIS-PACS</p>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-card glass">
+              <div class="stat-icon bg-primary"><i class="fas fa-plug"></i></div>
+              <div class="stat-info">
+                <h3>3</h3>
+                <p>Active Integrations</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-card glass">
+              <div class="stat-icon bg-success"><i class="fas fa-code"></i></div>
+              <div class="stat-info">
+                <h3>28+</h3>
+                <p>REST Endpoints</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-card glass">
+              <div class="stat-icon bg-info"><i class="fas fa-file-medical"></i></div>
+              <div class="stat-info">
+                <h3>8+</h3>
+                <p>HL7 Message Types</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-card glass">
+              <div class="stat-icon bg-warning"><i class="fas fa-exchange-alt"></i></div>
+              <div class="stat-info">
+                <h3>15+</h3>
+                <p>Data Mapping Domains</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-8">
+            <div class="card glass">
+              <div class="card-header">
+                <h5><i class="fas fa-project-diagram"></i> Integration Projects Status</h5>
+              </div>
+              <div class="card-body">
+                <div class="project-status-item">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span><i class="fas fa-flask text-info"></i> HIS ↔ LIS (Laboratory)</span>
+                    <span class="badge bg-success">Production</span>
+                  </div>
+                  <div class="progress mb-3" style="height:6px">
+                    <div class="progress-bar bg-success" style="width:100%"></div>
+                  </div>
+                </div>
+                <div class="project-status-item">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span><i class="fas fa-tint text-danger"></i> HIS ↔ Blood Bank (NHM)</span>
+                    <span class="badge bg-success">Production</span>
+                  </div>
+                  <div class="progress mb-3" style="height:6px">
+                    <div class="progress-bar bg-success" style="width:100%"></div>
+                  </div>
+                </div>
+                <div class="project-status-item">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span><i class="fas fa-x-ray text-warning"></i> HIS ↔ RIS / PACS</span>
+                    <span class="badge bg-success">Production</span>
+                  </div>
+                  <div class="progress" style="height:6px">
+                    <div class="progress-bar bg-success" style="width:100%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card glass h-100">
+              <div class="card-header">
+                <h5><i class="fas fa-shield-alt"></i> Standards & Protocols</h5>
+              </div>
+              <div class="card-body">
+                <ul class="list-unstyled protocol-list">
+                  <li><i class="fas fa-check-circle text-success"></i> RESTful (JSON)</li>
+                  <li><i class="fas fa-check-circle text-success"></i> HL7 v2.5 / v2.7</li>
+                  <li><i class="fas fa-check-circle text-success"></i> Bearer Token Auth</li>
+                  <li><i class="fas fa-check-circle text-success"></i> multipart/form-data (PDF)</li>
+                  <li><i class="fas fa-check-circle text-success"></i> UNICODE UTF-8</li>
+                  <li><i class="fas fa-check-circle text-success"></i> OMI^O23 / ORU^R01 / OML^O21</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="card glass">
+              <div class="card-header">
+                <h5><i class="fas fa-briefcase"></i> Key Responsibilities Demonstrated</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-2">
+                  <div class="col-md-4"><span class="badge badge-work">Read Integration Specs</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Analyze Business Flow</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Sequence Flow Design</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">REST API Analysis</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">HL7 Message Mapping</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Data Dictionary Mapping</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Auth Flow Design</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Postman Testing</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Error Analysis & CR</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Go-live Support</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Log Analysis</span></div>
+                  <div class="col-md-4"><span class="badge badge-work">Document Update</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROJECTS ==================== -->
+      <section id="projects" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-project-diagram"></i> Integration Projects</h1>
+          <p class="text-muted">HIS satellite system integration projects based on official documentation</p>
+        </div>
+        <div class="row g-4" id="projectCards"></div>
+      </section>
+
+      <!-- ==================== API DOCUMENTATION ==================== -->
+      <section id="apis" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-code"></i> API Documentation</h1>
+          <p class="text-muted">Swagger-style documentation extracted from official integration documents</p>
+        </div>
+        <div class="row">
+          <div class="col-lg-3">
+            <div class="card glass api-tree">
+              <div class="card-header"><h6>Modules</h6></div>
+              <div class="list-group list-group-flush" id="apiModuleList"></div>
+            </div>
+          </div>
+          <div class="col-lg-9">
+            <div id="apiDetailContainer">
+              <div class="text-center text-muted py-5">
+                <i class="fas fa-hand-pointer fa-3x mb-3"></i>
+                <p>Select a module from the left to view API endpoints</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HL7 ==================== -->
+      <section id="hl7" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-file-code"></i> HL7 Message Specifications</h1>
+          <p class="text-muted">All HL7 v2.x messages documented in the integration specs</p>
+        </div>
+        <ul class="nav nav-tabs glass-tabs" id="hl7Tabs" role="tablist"></ul>
+        <div class="tab-content glass p-3 mt-0" id="hl7TabContent"></div>
+      </section>
+
+      <!-- ==================== MAPPING ==================== -->
+      <section id="mapping" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-exchange-alt"></i> Data Mapping</h1>
+          <p class="text-muted">Field-level mapping between HIS and satellite systems</p>
+        </div>
+        <ul class="nav nav-tabs glass-tabs" id="mappingTabs" role="tablist"></ul>
+        <div class="tab-content glass p-3" id="mappingTabContent"></div>
+      </section>
+
+      <!-- ==================== WORKFLOWS ==================== -->
+      <section id="workflows" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-sitemap"></i> Business Workflows</h1>
+          <p class="text-muted">End-to-end business flows extracted from documentation</p>
+        </div>
+        <div id="workflowContainer"></div>
+      </section>
+
+      <!-- ==================== SEQUENCE ==================== -->
+      <section id="sequence" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-stream"></i> Sequence Diagrams</h1>
+          <p class="text-muted">Interaction sequences for key integration scenarios</p>
+        </div>
+        <div id="sequenceContainer"></div>
+      </section>
+
+      <!-- ==================== POSTMAN-LIKE ==================== -->
+      <section id="postman" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-paper-plane"></i> Request / Response Simulator</h1>
+          <p class="text-muted">Postman-style interface for exploring documented APIs</p>
+        </div>
+        <div class="card glass">
+          <div class="card-body">
+            <div class="row g-3 mb-3">
+              <div class="col-md-2">
+                <select class="form-select" id="reqMethod">
+                  <option>GET</option>
+                  <option>POST</option>
+                  <option>PUT</option>
+                </select>
+              </div>
+              <div class="col-md-8">
+                <input type="text" class="form-control" id="reqUrl" placeholder="Select an API or type endpoint...">
+              </div>
+              <div class="col-md-2">
+                <button class="btn btn-primary w-100" id="btnSendReq"><i class="fas fa-play"></i> Send</button>
+              </div>
+            </div>
+            <ul class="nav nav-tabs" id="reqTabs">
+              <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#reqAuth">Authorization</a></li>
+              <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#reqHeaders">Headers</a></li>
+              <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#reqBody">Body</a></li>
+            </ul>
+            <div class="tab-content p-3 border border-top-0 rounded-bottom bg-dark">
+              <div class="tab-pane fade show active" id="reqAuth">
+                <div class="mb-2"><label class="form-label">Bearer Token</label>
+                  <input type="text" class="form-control font-monospace" id="reqToken" value="Bearer eyJhbGciOiJIUzUxMiJ9..."></div>
+              </div>
+              <div class="tab-pane fade" id="reqHeaders">
+                <pre class="mb-0"><code>Content-Type: application/json
+Authorization: Bearer {access_token}</code></pre>
+              </div>
+              <div class="tab-pane fade" id="reqBody">
+                <textarea class="form-control font-monospace" id="reqBodyText" rows="8" placeholder='{"key": "value"}'></textarea>
+              </div>
+            </div>
+            <div class="mt-3">
+              <h6>Response <span class="badge bg-secondary" id="respStatus">—</span> <small class="text-muted" id="respTime"></small></h6>
+              <pre class="response-viewer"><code id="respBody" class="language-json">// Response will appear here after "Send"</code></pre>
+            </div>
+            <div class="mt-3">
+              <label class="form-label">Quick Select Documented API</label>
+              <select class="form-select" id="apiQuickSelect">
+                <option value="">— Choose from documented APIs —</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MONITORING ==================== -->
+      <section id="monitoring" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-chart-line"></i> API Monitoring Dashboard</h1>
+          <p class="text-muted">Simulated monitoring view of integration health (demo data)</p>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-md-3"><div class="stat-card glass"><div class="stat-icon bg-success"><i class="fas fa-check"></i></div><div class="stat-info"><h3>98.7%</h3><p>Success Rate</p></div></div></div>
+          <div class="col-md-3"><div class="stat-card glass"><div class="stat-icon bg-primary"><i class="fas fa-clock"></i></div><div class="stat-info"><h3>142ms</h3><p>Avg Response</p></div></div></div>
+          <div class="col-md-3"><div class="stat-card glass"><div class="stat-icon bg-info"><i class="fas fa-exchange-alt"></i></div><div class="stat-info"><h3>12.4k</h3><p>Daily Requests</p></div></div></div>
+          <div class="col-md-3"><div class="stat-card glass"><div class="stat-icon bg-danger"><i class="fas fa-times"></i></div><div class="stat-info"><h3>23</h3><p>Failed (24h)</p></div></div></div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card glass">
+              <div class="card-header"><h5>Endpoint Health</h5></div>
+              <div class="card-body p-0">
+                <table class="table table-dark table-sm mb-0">
+                  <thead><tr><th>Endpoint</th><th>Status</th><th>Latency</th></tr></thead>
+                  <tbody>
+                    <tr><td>/auth/login</td><td><span class="badge bg-success">Online</span></td><td>45ms</td></tr>
+                    <tr><td>/lis/chi-dinh</td><td><span class="badge bg-success">Online</span></td><td>120ms</td></tr>
+                    <tr><td>/lis/ket-qua</td><td><span class="badge bg-success">Online</span></td><td>210ms</td></tr>
+                    <tr><td>/pacs/vr/chi-dinh</td><td><span class="badge bg-success">Online</span></td><td>95ms</td></tr>
+                    <tr><td>/tu-mau/phat</td><td><span class="badge bg-success">Online</span></td><td>180ms</td></tr>
+                    <tr><td>/tu-mau/ket-qua-che-pham-mau</td><td><span class="badge bg-warning">Degraded</span></td><td>450ms</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card glass">
+              <div class="card-header"><h5>Recent Error Log</h5></div>
+              <div class="card-body p-0">
+                <table class="table table-dark table-sm mb-0">
+                  <thead><tr><th>Time</th><th>Code</th><th>Message</th></tr></thead>
+                  <tbody>
+                    <tr><td>10:42</td><td>8409</td><td>NB không tồn tại dịch vụ</td></tr>
+                    <tr><td>09:15</td><td>8712</td><td>Không tồn tại mã hồ sơ</td></tr>
+                    <tr><td>08:33</td><td>1</td><td>MSA|CR — Dịch vụ đã được thực hiện</td></tr>
+                    <tr><td>07:58</td><td>1004</td><td>Mật khẩu không đúng</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ERROR CENTER ==================== -->
+      <section id="errors" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-exclamation-triangle"></i> Error Center</h1>
+          <p class="text-muted">Documented error codes and common integration failures</p>
+        </div>
+        <div class="row g-3" id="errorCards"></div>
+      </section>
+
+      <!-- ==================== CHANGE LOG ==================== -->
+      <section id="changelog" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-history"></i> Change Log</h1>
+          <p class="text-muted">Version history extracted from documentation</p>
+        </div>
+        <div class="timeline" id="changelogTimeline"></div>
+      </section>
+
+      <!-- ==================== WORK PERFORMED ==================== -->
+      <section id="work" class="section">
+        <div class="section-header">
+          <h1><i class="fas fa-tasks"></i> Work Performed by BA / Integration Engineer</h1>
+          <p class="text-muted">Activities demonstrated through the integration documentation lifecycle</p>
+        </div>
+        <div class="row g-3" id="workCards"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
