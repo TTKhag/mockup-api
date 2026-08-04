@@ -406,9 +406,24 @@ function initSearch() {
 
 /* ---------- Theme ---------- */
 function initTheme() {
-  document.getElementById('btnTheme')?.addEventListener('click', () => {
-    // already dark-first; could toggle light if needed
-    alert('Dark Mode is the default enterprise theme for this portal.');
+  const btn = document.getElementById('btnTheme');
+  const icon = document.getElementById('themeIcon');
+  if (!btn) return;
+
+  // Restore saved preference (default = light)
+  const saved = localStorage.getItem('his-portal-theme');
+  if (saved === 'dark') {
+    document.body.classList.add('dark-theme');
+    if (icon) icon.className = 'fas fa-sun';
+  } else {
+    document.body.classList.remove('dark-theme');
+    if (icon) icon.className = 'fas fa-moon';
+  }
+
+  btn.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark-theme');
+    if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    localStorage.setItem('his-portal-theme', isDark ? 'dark' : 'light');
   });
 }
 
